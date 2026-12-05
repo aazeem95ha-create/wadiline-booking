@@ -8,7 +8,7 @@ from wadiline.models import Leg, Ticket, Trip
 
 def legs_overlap(a: Leg, b: Leg) -> bool:
     """True when the two legs share any part of the road. Legs that only meet at a stop do not."""
-    return a.board in b.on_board
+    return a.board < b.alight and b.board < a.alight
 
 
 def seat_is_free(trip: Trip, tickets: Iterable[Ticket], seat: int, leg: Leg) -> bool:
